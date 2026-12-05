@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Deutsch – Texte und Begriffe aus docs/design.html (englische Labels wie „Share URL“ sind dort so gewollt). -->
 <resources>
     <string name="share_label">Mit Gokapi teilen</string>
 
-    <!-- Allgemein -->
+    <!-- Common -->
     <string name="nav_back">Zurück</string>
     <string name="nav_cancel">Abbrechen</string>
     <string name="ok">OK</string>
@@ -26,7 +25,7 @@
     <string name="login_token_helper">Zu finden in Gokapi unter „API“.</string>
     <string name="login_button">Login</string>
 
-    <!-- Dateien -->
+    <!-- Files -->
     <string name="files_title">Dateien</string>
     <string name="files_search_placeholder">Dateiname suchen</string>
     <string name="files_search_description">Dateien durchsuchen</string>
@@ -62,7 +61,7 @@
     <string name="qr_description">QR-Code mit Download-URL</string>
     <string name="qr_close">Schließen</string>
 
-    <!-- Edit / Upload-Optionen -->
+    <!-- Edit / Upload options -->
     <string name="edit_title">Edit</string>
     <string name="limit_title">Limit downloads</string>
     <string name="limit_subtitle">Datei nach X Downloads löschen</string>
@@ -89,7 +88,7 @@
     <string name="upload_button">Hochladen</string>
     <string name="upload_progress">Hochladen… %1$d %%</string>
 
-    <!-- Fehler: Login -->
+    <!-- Errors: Login -->
     <string name="err_unreachable_title">Server nicht erreichbar</string>
     <string name="err_unreachable_detail">Unter dieser URL antwortet kein Gokapi-Server. Prüfe, ob die Adresse mit https:// beginnt, richtig geschrieben ist und der Server von diesem Gerät aus erreichbar ist (z. B. nur über VPN).</string>
     <string name="err_no_view_title">API-Token ohne Leserecht</string>
@@ -105,7 +104,7 @@
     <string name="err_unexpected_title">Unerwarteter Fehler</string>
     <string name="err_unexpected_detail">Etwas ist schiefgelaufen. Kopiere die Fehlermeldung, wenn du das Problem melden möchtest.</string>
 
-    <!-- Fehler: nach dem Login -->
+    <!-- Errors: after login -->
     <string name="err_file_gone_title">Datei existiert nicht mehr</string>
     <string name="err_file_gone_detail">Der Server kennt diese Datei-ID nicht. Sie wurde vermutlich bereits gelöscht – von dir auf einem anderen Gerät oder automatisch, weil das Download-Limit oder das Ablaufdatum erreicht war. Gehe zurück und aktualisiere die Liste.</string>
     <string name="err_too_large_server_title">Datei zu groß</string>
@@ -120,7 +119,7 @@
     <string name="err_no_hotlink_title">Keine Hot URL verfügbar</string>
     <string name="err_no_hotlink_detail">Für passwortgeschützte oder Ende-zu-Ende-verschlüsselte Dateien erzeugt Gokapi keine Hot URL. Nutze stattdessen „Copy URL“.</string>
 
-    <!-- Pro Aktion -->
+    <!-- Per action: no permission / network title / network hint -->
     <string name="act_list_no_perm">Keine Berechtigung zum Anzeigen</string>
     <string name="act_list_net">Dateien konnten nicht geladen werden</string>
     <string name="act_list_hint">Ziehe die Liste nach unten, um es erneut zu versuchen.</string>
@@ -137,7 +136,7 @@
     <string name="act_upload_net">Upload abgebrochen</string>
     <string name="act_upload_hint">Bereits hochgeladene Teile werden verworfen. Versuche es erneut.</string>
 
-    <!-- Validierung -->
+    <!-- Validation -->
     <string name="val_server_missing_title">Server-URL fehlt</string>
     <string name="val_server_missing_detail">Gib die Adresse deiner Gokapi-Instanz ein, z. B. https://share.example.com.</string>
     <string name="val_token_missing_title">API-Token fehlt</string>

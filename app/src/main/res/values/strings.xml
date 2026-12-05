@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Default (English). German lives in values-de/strings.xml. -->
 <resources>
     <string name="app_name" translatable="false">Gokapi</string>
     <string name="share_label">Share with Gokapi</string>
