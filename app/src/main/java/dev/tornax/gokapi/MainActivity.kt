@@ -20,6 +20,13 @@ import dev.tornax.gokapi.ui.GokapiNavHost
 import dev.tornax.gokapi.ui.theme.Gk
 import dev.tornax.gokapi.ui.theme.GokapiTheme
 
+/** Login state while the app decides which start screen to show. */
+private enum class LoginState {
+    NotLoggedIn,
+    LoggingIn,
+    LoggedIn,
+}
+
 class MainActivity : ComponentActivity() {
 
     private val container get() = (application as GokapiApplication).container
@@ -31,13 +38,17 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             GokapiTheme {
-                // null = still reading saved credentials
-                var loggedIn by remember { mutableStateOf<Boolean?>(null) }
+                var loginState by remember { mutableStateOf(LoginState.LoggingIn) }
                 LaunchedEffect(Unit) {
-                    loggedIn = container.repository.value != null || container.restoreSession()
+                    val restored = container.repository.value != null || container.restoreSession()
+                    loginState = if (restored) LoginState.LoggedIn else LoginState.NotLoggedIn
                 }
                 Box(Modifier.fillMaxSize().background(Gk.colors.bg)) {
-                    loggedIn?.let { GokapiNavHost(loggedIn = it) }
+                    when (loginState) {
+                        LoginState.LoggingIn -> Unit
+                        LoginState.LoggedIn -> GokapiNavHost(loggedIn = true)
+                        LoginState.NotLoggedIn -> GokapiNavHost(loggedIn = false)
+                    }
                 }
             }
         }
