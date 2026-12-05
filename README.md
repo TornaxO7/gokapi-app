@@ -2,6 +2,10 @@
 
 A [Gokapi] app for a more convenient usage on mobile devices.
 
+![Login screen](./assets/login.png)
+![File list](./assets/file-list.png)
+![File details](./assets/details.png)
+
 ## Building
 
 Requires [Nix](https://nixos.org) with flakes enabled. The dev shell provides JDK 17, Android SDK 35 and
