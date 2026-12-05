@@ -118,10 +118,10 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
                         })
                         ActionRow(GkIcons.Qr, stringResource(R.string.action_qr), onClick = { showQr = true })
                         ActionRow(
-                            GkIcons.Mail, stringResource(R.string.action_email),
-                            loading = vm.busy == Busy.EMAIL,
+                            GkIcons.Share, stringResource(R.string.action_share),
+                            loading = vm.busy == Busy.SHARE,
                             onClick = {
-                                vm.prepareEmail { uri, file ->
+                                vm.prepareShare { uri, file ->
                                     val send = Intent(Intent.ACTION_SEND).apply {
                                         type = file.contentType.ifBlank { "application/octet-stream" }
                                         putExtra(Intent.EXTRA_STREAM, uri)
@@ -129,7 +129,7 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
                                         clipData = ClipData.newRawUri(file.name, uri)
                                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     }
-                                    context.startActivity(Intent.createChooser(send, context.getString(R.string.email_chooser)))
+                                    context.startActivity(Intent.createChooser(send, context.getString(R.string.share_chooser)))
                                 }
                             },
                         )

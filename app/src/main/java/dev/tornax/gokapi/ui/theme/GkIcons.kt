@@ -66,7 +66,11 @@ object GkIcons {
         "M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1",
         roundCap = false,
     )
-    val Mail = stroke("mail", 1.9f, rect(3f, 5f, 18f, 14f, 2f), "m3.5 6 8.5 7 8.5-7", roundCap = false)
+    val Share = stroke(
+        "share", 1.9f,
+        circle(18f, 5f, 3f), circle(6f, 12f, 3f), circle(18f, 19f, 3f),
+        "m8.6 13.5 6.8 4M15.4 6.5l-6.8 4",
+    )
     val Download = stroke("download", 1.9f, "M12 4v11M7 10l5 5 5-5M5 20h14")
     val Edit = stroke("edit", 1.9f, "M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z", "m13.5 6.5 4 4")
     val Trash = stroke("trash", 1.9f, "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3")

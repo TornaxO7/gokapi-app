@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-enum class Busy { DOWNLOAD, EMAIL, DELETE }
+enum class Busy { DOWNLOAD, SHARE, DELETE }
 
 class DetailViewModel(private val container: AppContainer, val fileId: String) : ViewModel() {
 
@@ -48,7 +48,7 @@ class DetailViewModel(private val container: AppContainer, val fileId: String) :
         onSaved()
     }
 
-    fun prepareEmail(onReady: (Uri, GokapiFile) -> Unit) = run(Busy.EMAIL, Action.DOWNLOAD) { repo, f ->
+    fun prepareShare(onReady: (Uri, GokapiFile) -> Unit) = run(Busy.SHARE, Action.DOWNLOAD) { repo, f ->
         val uri = FileTransfers(container.appContext, repo.api).downloadForSharing(f)
         onReady(uri, f)
     }

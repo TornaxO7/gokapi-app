@@ -51,14 +51,14 @@
     <string name="action_copy_url">Copy URL</string>
     <string name="action_copy_hot_url">Copy Hot URL</string>
     <string name="action_qr">QR code</string>
-    <string name="action_email">Email</string>
+    <string name="action_share">Share</string>
     <string name="action_download">Download</string>
     <string name="action_edit">Edit</string>
     <string name="action_delete">Delete</string>
     <string name="toast_url_copied">URL copied to clipboard</string>
     <string name="toast_hot_url_copied">Hot URL copied to clipboard</string>
     <string name="toast_saved_downloads">Saved to “Downloads”</string>
-    <string name="email_chooser">Send with</string>
+    <string name="share_chooser">Send with</string>
     <string name="delete_confirm_title">Delete file?</string>
     <string name="delete_confirm_text">“%1$s” will be deleted from the server. The download link will stop working.</string>
     <string name="qr_title">QR code</string>

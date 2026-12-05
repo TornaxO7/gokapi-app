@@ -7,7 +7,7 @@ Android-App (Kotlin + Jetpack Compose) zum Verwalten einer [Gokapi](https://gith
 
 - **Login** mit Server-URL und API-Key. Der Key wird mit dem Android Keystore verschlüsselt gespeichert.
 - **Dateiliste** mit Suche, Pull-to-Refresh und Logout
-- **Details**: Copy URL / Hot URL, QR-Code, per Email teilen (als Anhang), Download nach „Downloads“,
+- **Details**: Copy URL / Hot URL, QR-Code, Teilen (als Anhang), Download nach „Downloads“,
   Edit, Delete
 - **Edit**: Download-Limit, Ablaufdatum (Datum + Uhrzeit) und Passwort (setzen, behalten, entfernen)
 - **Upload** in Teilen (Chunks) mit Fortschrittsanzeige, Download-Limit, Ablauf in Tagen und Passwort
@@ -21,7 +21,7 @@ Lehnt der Server eine Aktion mit `401` ab, erklärt die App, welches Recht dem K
 Gehört die Datei einem anderen Nutzer, sagt sie das stattdessen.
 
 > Hinweis: Neue API-Keys aus der Gokapi-Oberfläche haben standardmäßig **kein** „Download“-Recht.
-> Für „Download“ und „Email“ muss es dem Key unter „API“ zusätzlich gegeben werden.
+> Für „Download“ und „Teilen“ muss es dem Key unter „API“ zusätzlich gegeben werden.
 
 ## Bauen
 
