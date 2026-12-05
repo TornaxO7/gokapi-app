@@ -27,9 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,7 +53,6 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
     val file by vm.file.collectAsStateWithLifecycle()
     val c = Gk.colors
     val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
     val toast = rememberToastState()
     val scroll = rememberScrollState()
     var showQr by remember { mutableStateOf(false) }
@@ -97,15 +94,16 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SectionHeading(stringResource(R.string.detail_actions))
                     GkCard {
-                        ActionRow(GkIcons.Link, stringResource(R.string.action_share_url), onClick = {
+                        val shareUrl = { url: String ->
                             val send = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, f.urlDownload)
+                                putExtra(Intent.EXTRA_TEXT, url)
                                 putExtra(Intent.EXTRA_TITLE, f.name)
                             }
                             context.startActivity(Intent.createChooser(send, context.getString(R.string.share_chooser)))
-                        })
-                        ActionRow(GkIcons.Zap, stringResource(R.string.action_copy_hot_url), onClick = {
+                        }
+                        ActionRow(GkIcons.Link, stringResource(R.string.action_share_url), onClick = { shareUrl(f.urlDownload) })
+                        ActionRow(GkIcons.Zap, stringResource(R.string.action_share_hot_url), onClick = {
                             if (f.urlHotlink.isBlank()) {
                                 vm.showError(
                                     UiError(
@@ -116,8 +114,7 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
                                     ),
                                 )
                             } else {
-                                clipboard.setText(AnnotatedString(f.urlHotlink))
-                                toast.show(context.getString(R.string.toast_hot_url_copied))
+                                shareUrl(f.urlHotlink)
                             }
                         })
                         ActionRow(GkIcons.Qr, stringResource(R.string.action_qr), onClick = { showQr = true })

@@ -51,13 +51,12 @@
     <string name="value_unlimited">Unlimited</string>
     <string name="value_yes">Yes</string>
     <string name="action_share_url">Share URL</string>
-    <string name="action_copy_hot_url">Copy Hot URL</string>
+    <string name="action_share_hot_url">Share Hot URL</string>
     <string name="action_qr">QR code</string>
     <string name="action_share">Share</string>
     <string name="action_download">Download</string>
     <string name="action_edit">Edit</string>
     <string name="action_delete">Delete</string>
-    <string name="toast_hot_url_copied">Hot URL copied to clipboard</string>
     <string name="toast_saved_downloads">Saved to “Downloads”</string>
     <string name="share_chooser">Send with</string>
     <string name="delete_confirm_title">Delete file?</string>
