@@ -2,7 +2,6 @@ package dev.tornax.gokapi.ui.detail
 
 import androidx.compose.ui.res.stringResource
 import dev.tornax.gokapi.R
-import android.content.ClipData
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -118,22 +117,6 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
                             }
                         })
                         ActionRow(GkIcons.Qr, stringResource(R.string.action_qr), onClick = { showQr = true })
-                        ActionRow(
-                            GkIcons.Share, stringResource(R.string.action_share),
-                            loading = vm.busy == Busy.SHARE,
-                            onClick = {
-                                vm.prepareShare { uri, file ->
-                                    val send = Intent(Intent.ACTION_SEND).apply {
-                                        type = file.contentType.ifBlank { "application/octet-stream" }
-                                        putExtra(Intent.EXTRA_STREAM, uri)
-                                        putExtra(Intent.EXTRA_SUBJECT, file.name)
-                                        clipData = ClipData.newRawUri(file.name, uri)
-                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                    }
-                                    context.startActivity(Intent.createChooser(send, context.getString(R.string.share_chooser)))
-                                }
-                            },
-                        )
                         ActionRow(
                             GkIcons.Download, stringResource(R.string.action_download),
                             loading = vm.busy == Busy.DOWNLOAD,

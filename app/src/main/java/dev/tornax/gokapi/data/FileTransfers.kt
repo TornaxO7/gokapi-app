@@ -4,15 +4,13 @@ import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
-import androidx.core.content.FileProvider
 import dev.tornax.gokapi.data.api.GokapiApi
 import dev.tornax.gokapi.data.api.dto.GokapiFile
 import io.ktor.utils.io.jvm.javaio.toInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
 
-/** Downloads Gokapi files to the public Downloads folder or to the cache for sharing. */
+/** Downloads Gokapi files to the public Downloads folder. */
 class FileTransfers(private val context: Context, private val api: GokapiApi) {
 
     /** Saves the file to „Downloads“ via MediaStore (no storage permission needed). */
@@ -41,26 +39,4 @@ class FileTransfers(private val context: Context, private val api: GokapiApi) {
         }
     }
 
-    /** Downloads into the app cache and returns a `content://` URI for share intents. */
-    suspend fun downloadForSharing(file: GokapiFile): Uri = withContext(Dispatchers.IO) {
-        val dir = File(context.cacheDir, "shared/${file.id}").apply { mkdirs() }
-        val target = File(dir, sanitize(file.name))
-        if (!(target.exists() && target.length() == file.sizeBytes && file.sizeBytes > 0)) {
-            val tmp = File(dir, target.name + ".part")
-            try {
-                api.download(file.id) { channel, _ ->
-                    withContext(Dispatchers.IO) {
-                        tmp.outputStream().use { out -> channel.toInputStream().use { it.copyTo(out) } }
-                    }
-                }
-                tmp.renameTo(target)
-            } finally {
-                tmp.delete()
-            }
-        }
-        FileProvider.getUriForFile(context, "${context.packageName}.files", target)
-    }
-
-    private fun sanitize(name: String): String =
-        name.replace(Regex("[/\\\\:*?\"<>|\\x00-\\x1F]"), "_").ifBlank { "download" }
 }

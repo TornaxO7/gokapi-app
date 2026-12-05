@@ -40,7 +40,7 @@ app/src/main/java/dev/tornax/gokapi/
   data/api/        GokapiApi (Ktor), DTOs, ApiException, ErrorMapping (error messages)
   data/upload/     ChunkUploader (/chunk/add + /chunk/complete)
   data/settings/   CredentialStore (DataStore + Keystore)
-  data/            FilesRepository, FileTransfers (download / share)
+  data/            FilesRepository, FileTransfers (download)
   ui/              Screens: login, files, detail, edit, upload; theme, components, Nav
 ```
 

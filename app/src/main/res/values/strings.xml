@@ -53,7 +53,6 @@
     <string name="action_share_url">Share URL</string>
     <string name="action_share_hot_url">Share Hot URL</string>
     <string name="action_qr">QR code</string>
-    <string name="action_share">Share</string>
     <string name="action_download">Download</string>
     <string name="action_edit">Edit</string>
     <string name="action_delete">Delete</string>

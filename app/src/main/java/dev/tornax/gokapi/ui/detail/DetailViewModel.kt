@@ -1,6 +1,5 @@
 package dev.tornax.gokapi.ui.detail
 
-import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,7 +20,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-enum class Busy { DOWNLOAD, SHARE, DELETE }
+enum class Busy { DOWNLOAD, DELETE }
 
 class DetailViewModel(private val container: AppContainer, val fileId: String) : ViewModel() {
 
@@ -46,11 +45,6 @@ class DetailViewModel(private val container: AppContainer, val fileId: String) :
     fun download(onSaved: () -> Unit) = run(Busy.DOWNLOAD, Action.DOWNLOAD) { repo, f ->
         FileTransfers(container.appContext, repo.api).saveToDownloads(f)
         onSaved()
-    }
-
-    fun prepareShare(onReady: (Uri, GokapiFile) -> Unit) = run(Busy.SHARE, Action.DOWNLOAD) { repo, f ->
-        val uri = FileTransfers(container.appContext, repo.api).downloadForSharing(f)
-        onReady(uri, f)
     }
 
     fun delete(onDeleted: () -> Unit) = run(Busy.DELETE, Action.DELETE) { repo, f ->
