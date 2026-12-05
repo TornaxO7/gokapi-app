@@ -49,6 +49,8 @@
           GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${sdkRoot}/build-tools/${buildToolsVersion}/aapt2";
 
           shellHook = ''
+            # Stable SDK path for Android Studio and local.properties (the store path changes on updates).
+            ln -sfn "${sdkRoot}" "$HOME/.android-sdk-nix"
             echo "Gokapi app dev shell – JDK 17, Android SDK 35"
           '';
         };
