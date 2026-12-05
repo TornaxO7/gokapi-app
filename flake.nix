@@ -36,6 +36,7 @@
             pkgs.jdk17
             pkgs.gradle
             androidSdk
+            pkgs.android-studio
           ];
 
           ANDROID_HOME = sdkRoot;
