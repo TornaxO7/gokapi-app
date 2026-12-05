@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -38,6 +39,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -160,6 +162,8 @@ fun GkTextField(
     small: Boolean = false,
     keyboardType: KeyboardType = KeyboardType.Text,
     isPassword: Boolean = false,
+    /** With [isPassword]: show an eye at the end that toggles between dots and plain text. */
+    revealable: Boolean = false,
     readOnly: Boolean = false,
     onClick: (() -> Unit)? = null,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
@@ -173,6 +177,8 @@ fun GkTextField(
         else -> c.field
     }
     val borderWidth = if (focused && !isError) 2.dp else 1.dp
+    var revealed by rememberSaveable { mutableStateOf(false) }
+    val hidden = isPassword && !(revealable && revealed)
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(if (small) 6.dp else 8.dp)) {
         Text(
             label,
@@ -211,13 +217,15 @@ fun GkTextField(
                         color = if (isError) c.danger else c.ink,
                     ),
                     cursorBrush = SolidColor(c.accent),
-                    visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
+                    visualTransformation = if (hidden) PasswordVisualTransformation() else VisualTransformation.None,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = if (isPassword) KeyboardType.Password else keyboardType,
                         autoCorrectEnabled = false,
                     ),
                     keyboardActions = keyboardActions,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(end = if (isPassword && revealable) 32.dp else 0.dp),
                     decorationBox = { inner ->
                         if (value.isEmpty()) {
                             Text(placeholder, fontSize = 16.sp, color = c.muted)
@@ -225,6 +233,24 @@ fun GkTextField(
                         inner()
                     },
                 )
+                if (isPassword && revealable) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .offset(x = 8.dp)
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .clickable { revealed = !revealed },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            if (hidden) GkIcons.EyeClosed else GkIcons.Eye,
+                            contentDescription = stringResource(if (hidden) R.string.secret_show else R.string.secret_hide),
+                            tint = c.muted,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
             }
         }
         if (helper != null) {

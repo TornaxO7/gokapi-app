@@ -95,7 +95,8 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
                     label = stringResource(R.string.login_token_label),
                     placeholder = stringResource(R.string.login_token_placeholder),
                     helper = stringResource(R.string.login_token_helper),
-                    keyboardType = KeyboardType.Ascii,
+                    isPassword = true,
+                    revealable = true,
                     isError = vm.errorField == LoginField.TOKEN,
                     keyboardActions = KeyboardActions(onDone = { vm.login(onLoggedIn) }),
                 )

@@ -16,6 +16,8 @@
     <string name="error_clear">Clear error</string>
     <string name="error_copy">Copy to clipboard</string>
     <string name="error_copied">Copied</string>
+    <string name="secret_show">Show</string>
+    <string name="secret_hide">Hide</string>
 
     <!-- Login -->
     <string name="login_subtitle">Connect to your server</string>

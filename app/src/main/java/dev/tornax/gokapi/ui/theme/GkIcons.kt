@@ -71,6 +71,12 @@ object GkIcons {
         circle(18f, 5f, 3f), circle(6f, 12f, 3f), circle(18f, 19f, 3f),
         "m8.6 13.5 6.8 4M15.4 6.5l-6.8 4",
     )
+    val Eye = stroke("eye", 1.9f, "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z", circle(12f, 12f, 3f))
+    val EyeClosed = stroke(
+        "eye_closed", 1.9f,
+        "M2 10s3.6 6 10 6 10-6 10-6",
+        "M4.6 13.1 3 15M9 15.6l-.5 2.4M15 15.6l.5 2.4M19.4 13.1 21 15",
+    )
     val Download = stroke("download", 1.9f, "M12 4v11M7 10l5 5 5-5M5 20h14")
     val Edit = stroke("edit", 1.9f, "M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z", "m13.5 6.5 4 4")
     val Trash = stroke("trash", 1.9f, "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3")

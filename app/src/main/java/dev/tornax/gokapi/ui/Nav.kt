@@ -30,7 +30,6 @@ fun GokapiNavHost(loggedIn: Boolean, nav: NavHostController = rememberNavControl
     val pendingShare by container.pendingShare.collectAsStateWithLifecycle()
     val repository by container.repository.collectAsStateWithLifecycle()
 
-    // „Teilen → Gokapi“: open the upload screen as soon as we are logged in.
     LaunchedEffect(pendingShare, repository) {
         if (pendingShare != null && repository != null) {
             val onUpload = nav.currentDestination?.route?.endsWith("UploadRoute") == true
