@@ -19,8 +19,23 @@ android {
         versionName = "0.1.0"
     }
 
+    // Release signing from environment variables (set by the GitHub release workflow).
+    // Without them, `assembleRelease` produces an unsigned APK.
+    val releaseKeystore = System.getenv("SIGNING_KEYSTORE_PATH")?.let(::file)
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = System.getenv("SIGNING_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
