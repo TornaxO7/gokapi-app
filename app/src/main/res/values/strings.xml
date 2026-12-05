@@ -1,5 +1,166 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Default (English). German lives in values-de/strings.xml. -->
 <resources>
-    <string name="app_name">Gokapi</string>
-    <string name="share_label">Mit Gokapi teilen</string>
+    <string name="app_name" translatable="false">Gokapi</string>
+    <string name="share_label">Share with Gokapi</string>
+
+    <!-- Common -->
+    <string name="nav_back">Back</string>
+    <string name="nav_cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="switch_on">On</string>
+    <string name="switch_off">Off</string>
+    <string name="error_state">Error</string>
+    <string name="error_clear">Clear error</string>
+    <string name="error_copy">Copy to clipboard</string>
+    <string name="error_copied">Copied</string>
+
+    <!-- Login -->
+    <string name="login_subtitle">Connect to your server</string>
+    <string name="login_server_label">Server URL</string>
+    <string name="login_server_placeholder" translatable="false">https://share.example.com</string>
+    <string name="login_token_label">API Token</string>
+    <string name="login_token_placeholder">API key from the admin menu</string>
+    <string name="login_token_helper">Found in Gokapi under “API”.</string>
+    <string name="login_button">Login</string>
+
+    <!-- Files -->
+    <string name="files_title">Files</string>
+    <string name="files_search_placeholder">Search file name</string>
+    <string name="files_search_description">Search files</string>
+    <string name="files_empty">No files uploaded yet</string>
+    <string name="files_no_match">No file found</string>
+    <string name="files_logout">Logout</string>
+    <string name="files_upload_description">Upload file</string>
+
+    <!-- Details -->
+    <string name="detail_title">Details</string>
+    <string name="file_missing">This file no longer exists.</string>
+    <string name="detail_actions">Actions</string>
+    <string name="row_filename">Filename</string>
+    <string name="row_size">Size</string>
+    <string name="row_downloads_remaining">Download remaining</string>
+    <string name="row_stored_until">Stored until</string>
+    <string name="row_downloads">Downloads</string>
+    <string name="row_password">Password</string>
+    <string name="row_id">ID</string>
+    <string name="value_unlimited">Unlimited</string>
+    <string name="value_yes">Yes</string>
+    <string name="action_copy_url">Copy URL</string>
+    <string name="action_copy_hot_url">Copy Hot URL</string>
+    <string name="action_qr">QR code</string>
+    <string name="action_email">Email</string>
+    <string name="action_download">Download</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="toast_url_copied">URL copied to clipboard</string>
+    <string name="toast_hot_url_copied">Hot URL copied to clipboard</string>
+    <string name="toast_saved_downloads">Saved to “Downloads”</string>
+    <string name="email_chooser">Send with</string>
+    <string name="delete_confirm_title">Delete file?</string>
+    <string name="delete_confirm_text">“%1$s” will be deleted from the server. The download link will stop working.</string>
+    <string name="qr_title">QR code</string>
+    <string name="qr_description">QR code with download URL</string>
+    <string name="qr_close">Close</string>
+
+    <!-- Edit / Upload options -->
+    <string name="edit_title">Edit</string>
+    <string name="limit_title">Limit downloads</string>
+    <string name="limit_subtitle">Delete file after X downloads</string>
+    <string name="field_allowed_downloads">Allowed downloads</string>
+    <string name="expiry_title">Expiry</string>
+    <string name="edit_expiry_subtitle">Delete file after expiry date</string>
+    <string name="upload_expiry_subtitle">Delete file after expiry</string>
+    <string name="field_stored_until">Stored until</string>
+    <string name="field_expiry_days">Expires after (days)</string>
+    <string name="password_title">Password</string>
+    <string name="password_subtitle">Optional, for the download</string>
+    <string name="field_password">Password</string>
+    <string name="password_placeholder">Enter password</string>
+    <string name="password_keep_placeholder">Leave unchanged</string>
+    <string name="picker_next">Next</string>
+    <string name="picker_time_title">Time</string>
+
+    <!-- Upload -->
+    <string name="upload_title">Upload</string>
+    <string name="upload_no_file">No file selected</string>
+    <string name="upload_tap_to_choose">Tap to choose a file</string>
+    <string name="upload_choose">Choose</string>
+    <string name="upload_change">Change</string>
+    <string name="upload_button">Upload</string>
+    <string name="upload_progress">Uploading… %1$d %%</string>
+
+    <!-- Errors: login -->
+    <string name="err_unreachable_title">Server not reachable</string>
+    <string name="err_unreachable_detail">No Gokapi server answers at this URL. Check that the address starts with https://, is spelled correctly and that the server can be reached from this device (e.g. only via VPN).</string>
+    <string name="err_no_view_title">API token without read access</string>
+    <string name="err_no_view_detail">The token is valid but may not list files. Give the key the “View” permission in Gokapi under “API” – without it the app cannot load the file list.</string>
+    <string name="err_invalid_token_title">Invalid API token</string>
+    <string name="err_invalid_token_detail">The server rejected the request. The token is wrong, was deleted or belongs to another server. Create a new key in Gokapi under “API” and paste it here.</string>
+    <string name="err_not_gokapi_title">Not a Gokapi server</string>
+    <string name="err_not_gokapi_detail">A server answers at this URL, but not the Gokapi API. Check the address – it must be the base URL of your Gokapi instance, e.g. https://share.example.com. Gokapi 1.x is not supported.</string>
+    <string name="err_rate_limited_title">Too many requests</string>
+    <string name="err_rate_limited_detail">The server is temporarily blocking requests from this device, usually after several wrong API tokens. Wait a few minutes and try again.</string>
+    <string name="err_server_title">Server error (%1$d)</string>
+    <string name="err_server_detail">The server did not perform the request: “%1$s”.</string>
+    <string name="err_unexpected_title">Unexpected error</string>
+    <string name="err_unexpected_detail">Something went wrong. Copy the error message if you want to report the problem.</string>
+
+    <!-- Errors: after login -->
+    <string name="err_file_gone_title">File no longer exists</string>
+    <string name="err_file_gone_detail">The server does not know this file ID. It was probably deleted already – by you on another device, or automatically because the download limit or expiry date was reached. Go back and refresh the list.</string>
+    <string name="err_too_large_server_title">File too large</string>
+    <string name="err_too_large_server_detail">The server rejected the file because of its size. Choose a smaller file or raise the limit (MaxFileSizeMB) in the Gokapi configuration.</string>
+    <string name="err_permission_detail">The server rejected the request. Your API token is probably missing the “%1$s” permission. Give the key this permission in Gokapi under “API”. If the key has been deleted in the meantime, log in again.</string>
+    <string name="err_foreign_file_detail">The server rejected the request because the file belongs to another user and your Gokapi user has no rights for other users’ files. An admin can grant these rights in Gokapi under “Users”.</string>
+    <string name="err_admin_only_detail">Only admins may do this. Log in with the API key of an admin user.</string>
+    <string name="err_net_timeout">The server did not respond in time.</string>
+    <string name="err_net_unreachable">The server is not reachable.</string>
+    <string name="err_net_check_connection">Check your internet or VPN connection.</string>
+    <string name="err_upload_aborted_at">The connection dropped at %1$d %%.</string>
+    <string name="err_no_hotlink_title">No Hot URL available</string>
+    <string name="err_no_hotlink_detail">Gokapi does not create a Hot URL for password-protected or end-to-end encrypted files. Use “Copy URL” instead.</string>
+
+    <!-- Per action: no permission / network title / network hint -->
+    <string name="act_list_no_perm">No permission to view</string>
+    <string name="act_list_net">Files could not be loaded</string>
+    <string name="act_list_hint">Pull the list down to try again.</string>
+    <string name="act_download_no_perm">No permission to download</string>
+    <string name="act_download_net">Download failed</string>
+    <string name="act_download_hint">Try again once the connection is back.</string>
+    <string name="act_edit_no_perm">No permission to edit</string>
+    <string name="act_edit_net">Changes not saved</string>
+    <string name="act_edit_hint">Tap “Save” again. Your input is kept.</string>
+    <string name="act_delete_no_perm">Deleting not allowed</string>
+    <string name="act_delete_net">Delete failed</string>
+    <string name="act_delete_hint">It is unclear whether the file was deleted. Refresh the list before trying again.</string>
+    <string name="act_upload_no_perm">No upload permission</string>
+    <string name="act_upload_net">Upload cancelled</string>
+    <string name="act_upload_hint">Parts already uploaded are discarded. Try again.</string>
+
+    <!-- Validation -->
+    <string name="val_server_missing_title">Server URL missing</string>
+    <string name="val_server_missing_detail">Enter the address of your Gokapi instance, e.g. https://share.example.com.</string>
+    <string name="val_token_missing_title">API token missing</string>
+    <string name="val_token_missing_detail">Create a key in Gokapi under “API” and paste it here.</string>
+    <string name="val_url_invalid_title">Invalid server URL</string>
+    <string name="val_url_invalid_detail">The address could not be read. Example: https://share.example.com</string>
+    <string name="val_downloads_title">Invalid download limit</string>
+    <string name="val_downloads_detail">Enter a number of 1 or more, or turn off “Limit downloads” so the file can be downloaded any number of times.</string>
+    <string name="val_expiry_past_title">Expiry date is in the past</string>
+    <string name="val_expiry_past_detail">The selected date (%1$s) has already passed. The file would be deleted immediately. Choose a date in the future or turn off “Expiry” so the file is kept indefinitely.</string>
+    <string name="val_expiry_days_title">Invalid expiry</string>
+    <string name="val_expiry_days_detail">Enter a number of days of 1 or more, or turn off “Expiry” so the file is kept indefinitely.</string>
+    <string name="val_password_missing_title">Password missing</string>
+    <string name="val_password_missing_detail">Enter a password or turn off “Password”.</string>
+    <string name="val_password_ascii_title">Password contains special characters</string>
+    <string name="val_password_ascii_detail">Gokapi expects the password as an HTTP header – umlauts, emojis and other non-ASCII characters are not allowed there. Use only letters A–Z, digits and common symbols.</string>
+    <string name="val_file_unreadable_title">File not readable</string>
+    <string name="val_file_unreadable_detail">The selected file could not be opened. Select it again.</string>
+    <string name="val_no_file_title">No file selected</string>
+    <string name="val_no_file_detail">Tap “Change” to select a file.</string>
+    <string name="val_too_large_title">File too large</string>
+    <string name="val_too_large_detail">%1$s is %2$s, but the server allows at most %3$d MB per file. Choose a smaller file or raise the limit (MaxFileSizeMB) in the Gokapi configuration.</string>
 </resources>

@@ -13,6 +13,8 @@ Android-App (Kotlin + Jetpack Compose) zum Verwalten einer [Gokapi](https://gith
 - **Upload** in Teilen (Chunks) mit Fortschrittsanzeige, Download-Limit, Ablauf in Tagen und Passwort
 - **„Teilen → Gokapi“** aus jeder anderen App
 - Hell/Dunkel nach Systemeinstellung, Design nach [`docs/design.html`](docs/design.html)
+- Sprache nach Systemeinstellung: Deutsch und Englisch (Fallback). Ab Android 13 auch pro App unter
+  Einstellungen → Apps → Gokapi → Sprache wählbar. Texte liegen in `app/src/main/res/values*/strings.xml`.
 
 Alle Aktionen werden immer angezeigt. Gokapi bietet keinen Endpoint, um die Rechte eines API-Keys abzufragen.
 Lehnt der Server eine Aktion mit `401` ab, erklärt die App, welches Recht dem Key fehlt (z. B. „Delete“).

@@ -1,5 +1,7 @@
 package dev.tornax.gokapi.ui.login
 
+import androidx.compose.ui.res.stringResource
+import dev.tornax.gokapi.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,8 +75,8 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
                     Icon(GkIcons.CloudUpload, contentDescription = null, tint = Color.White, modifier = Modifier.size(36.dp))
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Gokapi", fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.56).sp, color = c.ink)
-                    Text("Mit deinem Server verbinden", fontSize = 15.sp, color = c.muted)
+                    Text(stringResource(R.string.app_name), fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.56).sp, color = c.ink)
+                    Text(stringResource(R.string.login_subtitle), fontSize = 15.sp, color = c.muted)
                 }
             }
 
@@ -82,17 +84,17 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
                 GkTextField(
                     value = vm.serverUrl,
                     onValueChange = { vm.serverUrl = it },
-                    label = "Server URL",
-                    placeholder = "https://share.example.com",
+                    label = stringResource(R.string.login_server_label),
+                    placeholder = stringResource(R.string.login_server_placeholder),
                     keyboardType = KeyboardType.Uri,
                     isError = vm.errorField == LoginField.SERVER,
                 )
                 GkTextField(
                     value = vm.token,
                     onValueChange = { vm.token = it },
-                    label = "API Token",
-                    placeholder = "API-Key aus dem Admin-Menü",
-                    helper = "Zu finden in Gokapi unter „API“.",
+                    label = stringResource(R.string.login_token_label),
+                    placeholder = stringResource(R.string.login_token_placeholder),
+                    helper = stringResource(R.string.login_token_helper),
                     keyboardType = KeyboardType.Ascii,
                     isError = vm.errorField == LoginField.TOKEN,
                     keyboardActions = KeyboardActions(onDone = { vm.login(onLoggedIn) }),
@@ -103,7 +105,7 @@ fun LoginScreen(onLoggedIn: () -> Unit) {
         }
 
         PillButton(
-            text = "Login",
+            text = stringResource(R.string.login_button),
             onClick = { vm.login(onLoggedIn) },
             loading = vm.loading,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 16.dp),

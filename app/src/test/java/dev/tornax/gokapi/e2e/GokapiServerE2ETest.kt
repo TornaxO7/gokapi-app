@@ -1,6 +1,8 @@
 package dev.tornax.gokapi.e2e
 
+import dev.tornax.gokapi.R
 import dev.tornax.gokapi.data.api.Action
+import dev.tornax.gokapi.text.UiText
 import dev.tornax.gokapi.data.api.ApiException
 import dev.tornax.gokapi.data.api.ErrorMapping
 import dev.tornax.gokapi.data.api.GokapiApi
@@ -58,11 +60,11 @@ class GokapiServerE2ETest {
         assertTrue(full.version().versionInt >= 20000)
         val wrong = GokapiApi(HttpClient(OkHttp) { install(HttpTimeout) }, url, "definitely-wrong")
         val e = runCatching { wrong.version() }.exceptionOrNull()
-        assertEquals("API-Token ungültig", ErrorMapping.forLogin(e!!).title)
+        assertEquals(UiText.res(R.string.err_invalid_token_title), ErrorMapping.forLogin(e!!).title)
 
         val unreachable = GokapiApi(HttpClient(OkHttp) { install(HttpTimeout) }, "http://127.0.0.1:1", "x")
         val e2 = runCatching { unreachable.version() }.exceptionOrNull()
-        assertEquals("Server nicht erreichbar", ErrorMapping.forLogin(e2!!).title)
+        assertEquals(UiText.res(R.string.err_unreachable_title), ErrorMapping.forLogin(e2!!).title)
 
         viewOnly.listFiles() // view key may list
         Unit
@@ -124,7 +126,7 @@ class GokapiServerE2ETest {
 
         // Deleting again → 404 → „Datei existiert nicht mehr“
         val gone = runCatching { full.deleteFile(uploaded.id) }.exceptionOrNull()
-        assertEquals("Datei existiert nicht mehr", ErrorMapping.forAction(Action.DELETE, gone!!).title)
+        assertEquals(UiText.res(R.string.err_file_gone_title), ErrorMapping.forAction(Action.DELETE, gone!!).title)
     }
 
     private suspend fun expectPermissionError(action: Action, permission: String, block: suspend () -> Unit) {
@@ -134,8 +136,8 @@ class GokapiServerE2ETest {
         } catch (e: ApiException.Http) {
             assertEquals(401, e.status)
             val ui = ErrorMapping.forAction(action, e)
-            assertEquals(action.noPermissionTitle, ui.title)
-            assertTrue(ui.detail, ui.detail.contains("„$permission“"))
+            assertEquals(UiText.res(action.noPermissionTitle), ui.title)
+            assertEquals(UiText.res(R.string.err_permission_detail, permission), ui.detail)
         }
     }
 }

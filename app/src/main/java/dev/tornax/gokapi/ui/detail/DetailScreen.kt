@@ -1,5 +1,7 @@
 package dev.tornax.gokapi.ui.detail
 
+import androidx.compose.ui.res.stringResource
+import dev.tornax.gokapi.R
 import android.content.ClipData
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -34,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.tornax.gokapi.data.api.UiError
 import dev.tornax.gokapi.data.api.dto.GokapiFile
+import dev.tornax.gokapi.text.UiText
 import dev.tornax.gokapi.ui.Format
 import dev.tornax.gokapi.ui.components.ActionRow
 import dev.tornax.gokapi.ui.components.ErrorCard
@@ -69,12 +72,12 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
             .systemBarsPadding(),
     ) {
         Column(Modifier.fillMaxSize()) {
-            GkTopBar(title = "Details", navIcon = GkIcons.Back, navLabel = "Zurück", onNav = onBack)
+            GkTopBar(title = stringResource(R.string.detail_title), navIcon = GkIcons.Back, navLabel = stringResource(R.string.nav_back), onNav = onBack)
 
             val f = file
             if (f == null) {
                 Text(
-                    "Diese Datei ist nicht mehr vorhanden.",
+                    stringResource(R.string.file_missing),
                     modifier = Modifier.padding(24.dp),
                     fontSize = 15.sp,
                     color = c.muted,
@@ -92,31 +95,30 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
                 InfoTable(f)
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SectionHeading("Aktionen")
+                    SectionHeading(stringResource(R.string.detail_actions))
                     GkCard {
-                        ActionRow(GkIcons.Link, "Copy URL", onClick = {
+                        ActionRow(GkIcons.Link, stringResource(R.string.action_copy_url), onClick = {
                             clipboard.setText(AnnotatedString(f.urlDownload))
-                            toast.show("URL in die Zwischenablage kopiert")
+                            toast.show(context.getString(R.string.toast_url_copied))
                         })
-                        ActionRow(GkIcons.Zap, "Copy Hot URL", onClick = {
+                        ActionRow(GkIcons.Zap, stringResource(R.string.action_copy_hot_url), onClick = {
                             if (f.urlHotlink.isBlank()) {
                                 vm.showError(
                                     UiError(
-                                        title = "Keine Hot URL verfügbar",
-                                        detail = "Für passwortgeschützte oder Ende-zu-Ende-verschlüsselte Dateien " +
-                                            "erzeugt Gokapi keine Hot URL. Nutze stattdessen „Copy URL“.",
+                                        title = UiText.res(R.string.err_no_hotlink_title),
+                                        detail = UiText.res(R.string.err_no_hotlink_detail),
                                         raw = "UrlHotlink is empty (IsPasswordProtected=${f.isPasswordProtected}, " +
                                             "RequiresClientSideDecryption=${f.requiresClientSideDecryption})",
                                     ),
                                 )
                             } else {
                                 clipboard.setText(AnnotatedString(f.urlHotlink))
-                                toast.show("Hot URL in die Zwischenablage kopiert")
+                                toast.show(context.getString(R.string.toast_hot_url_copied))
                             }
                         })
-                        ActionRow(GkIcons.Qr, "QR-Code", onClick = { showQr = true })
+                        ActionRow(GkIcons.Qr, stringResource(R.string.action_qr), onClick = { showQr = true })
                         ActionRow(
-                            GkIcons.Mail, "Email",
+                            GkIcons.Mail, stringResource(R.string.action_email),
                             loading = vm.busy == Busy.EMAIL,
                             onClick = {
                                 vm.prepareEmail { uri, file ->
@@ -127,18 +129,18 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
                                         clipData = ClipData.newRawUri(file.name, uri)
                                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     }
-                                    context.startActivity(Intent.createChooser(send, "Senden mit"))
+                                    context.startActivity(Intent.createChooser(send, context.getString(R.string.email_chooser)))
                                 }
                             },
                         )
                         ActionRow(
-                            GkIcons.Download, "Download",
+                            GkIcons.Download, stringResource(R.string.action_download),
                             loading = vm.busy == Busy.DOWNLOAD,
-                            onClick = { vm.download { toast.show("In „Downloads“ gespeichert") } },
+                            onClick = { vm.download { toast.show(context.getString(R.string.toast_saved_downloads)) } },
                         )
-                        ActionRow(GkIcons.Edit, "Edit", onClick = { onEdit(f.id) })
+                        ActionRow(GkIcons.Edit, stringResource(R.string.action_edit), onClick = { onEdit(f.id) })
                         ActionRow(
-                            GkIcons.Trash, "Delete",
+                            GkIcons.Trash, stringResource(R.string.action_delete),
                             danger = true,
                             divider = false,
                             loading = vm.busy == Busy.DELETE,
@@ -162,16 +164,16 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             containerColor = c.surface,
-            title = { Text("Datei löschen?", color = c.ink) },
-            text = { Text("„${f.name}“ wird vom Server gelöscht. Der Download-Link funktioniert danach nicht mehr.", color = c.ink) },
+            title = { Text(stringResource(R.string.delete_confirm_title), color = c.ink) },
+            text = { Text(stringResource(R.string.delete_confirm_text, f.name), color = c.ink) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
                     vm.delete(onDeleted = onBack)
-                }) { Text("Delete", color = c.danger, fontWeight = FontWeight.SemiBold) }
+                }) { Text(stringResource(R.string.action_delete), color = c.danger, fontWeight = FontWeight.SemiBold) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text("Abbrechen", color = c.ink) }
+                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel), color = c.ink) }
             },
         )
     }
@@ -180,20 +182,22 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
 @Composable
 private fun InfoTable(f: GokapiFile) {
     val c = Gk.colors
+    val unlimited = stringResource(R.string.value_unlimited)
+    val yes = stringResource(R.string.value_yes)
     val rows = buildList {
-        add("Filename" to f.name)
-        add("Size" to f.size.ifBlank { Format.bytes(f.sizeBytes) })
-        add("Download remaining" to if (f.unlimitedDownloads) "Unbegrenzt" else f.downloadsRemaining.toString())
-        add("Stored until" to if (f.unlimitedTime) "Unbegrenzt" else Format.dateTime(f.expireAt))
-        add("Downloads" to f.downloadCount.toString())
-        if (f.isPasswordProtected) add("Password" to "Ja")
-        add("ID" to f.id)
+        add(R.string.row_filename to f.name)
+        add(R.string.row_size to f.size.ifBlank { Format.bytes(f.sizeBytes) })
+        add(R.string.row_downloads_remaining to if (f.unlimitedDownloads) unlimited else f.downloadsRemaining.toString())
+        add(R.string.row_stored_until to if (f.unlimitedTime) unlimited else Format.dateTime(f.expireAt))
+        add(R.string.row_downloads to f.downloadCount.toString())
+        if (f.isPasswordProtected) add(R.string.row_password to yes)
+        add(R.string.row_id to f.id)
     }
     GkCard {
         rows.forEachIndexed { index, (k, v) ->
             Row(Modifier.fillMaxWidth()) {
                 Text(
-                    k,
+                    stringResource(k),
                     modifier = Modifier
                         .weight(0.42f)
                         .padding(horizontal = 16.dp, vertical = 14.dp),

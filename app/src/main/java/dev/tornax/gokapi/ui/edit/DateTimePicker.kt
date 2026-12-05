@@ -1,6 +1,10 @@
 package dev.tornax.gokapi.ui.edit
 
+import androidx.compose.ui.res.stringResource
+import dev.tornax.gokapi.R
+import android.text.format.DateFormat
 import androidx.compose.material3.AlertDialog
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,26 +44,26 @@ fun DateTimePickerDialog(initialEpoch: Long, onDismiss: () -> Unit, onPicked: (L
                 TextButton(onClick = {
                     val millis = dateState.selectedDateMillis ?: return@TextButton
                     pickedDate = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate()
-                }) { Text("Weiter", color = c.accentText) }
+                }) { Text(stringResource(R.string.picker_next), color = c.accentText) }
             },
-            dismissButton = { TextButton(onClick = onDismiss) { Text("Abbrechen", color = c.ink) } },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = c.ink) } },
         ) {
             DatePicker(state = dateState)
         }
     } else {
-        val timeState = rememberTimePickerState(initialHour = initial.hour, initialMinute = initial.minute, is24Hour = true)
+        val timeState = rememberTimePickerState(initialHour = initial.hour, initialMinute = initial.minute, is24Hour = DateFormat.is24HourFormat(LocalContext.current))
         AlertDialog(
             onDismissRequest = onDismiss,
             containerColor = c.surface,
-            title = { Text("Uhrzeit", color = c.ink) },
+            title = { Text(stringResource(R.string.picker_time_title), color = c.ink) },
             text = { TimePicker(state = timeState) },
             confirmButton = {
                 TextButton(onClick = {
                     val epoch = pickedDate!!.atTime(LocalTime.of(timeState.hour, timeState.minute)).atZone(zone).toEpochSecond()
                     onPicked(epoch)
-                }) { Text("OK", color = c.accentText) }
+                }) { Text(stringResource(R.string.ok), color = c.accentText) }
             },
-            dismissButton = { TextButton(onClick = onDismiss) { Text("Abbrechen", color = c.ink) } },
+            dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = c.ink) } },
         )
     }
 }

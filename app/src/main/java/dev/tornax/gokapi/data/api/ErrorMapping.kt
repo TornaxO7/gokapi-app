@@ -1,132 +1,75 @@
 package dev.tornax.gokapi.data.api
 
+import androidx.annotation.StringRes
+import dev.tornax.gokapi.R
 import dev.tornax.gokapi.data.api.dto.GokapiErrorCode
+import dev.tornax.gokapi.text.UiText
 
-/** Content of the red error card (title, explanation, raw request line). */
+/** Content of the red error card. [raw] is the technical request line and is never translated. */
 data class UiError(
-    val title: String,
-    val detail: String,
+    val title: UiText,
+    val detail: UiText,
     val raw: String,
 ) {
-    /** Text put on the clipboard by „Copy to clipboard“. */
-    fun asClipboardText(): String = "$title\n$detail\n$raw"
+    constructor(@StringRes title: Int, @StringRes detail: Int, raw: String) :
+        this(UiText.res(title), UiText.res(detail), raw)
 }
 
 /** What the user was trying to do – decides wording and the API permission needed. */
 enum class Action(
-    /** Name of the API-key permission as shown in Gokapi's „API“ menu. */
+    /** Name of the API-key permission exactly as shown in Gokapi's „API“ menu (not translated). */
     val permission: String,
-    /** Verb used in „Keine Berechtigung zum …“. */
-    val noPermissionTitle: String,
-    /** Title for network failures. */
-    val networkTitle: String,
-    /** Sentence appended to network failures (what state things are in now). */
-    val networkHint: String,
+    @StringRes val noPermissionTitle: Int,
+    @StringRes val networkTitle: Int,
+    @StringRes val networkHint: Int,
 ) {
-    LIST(
-        permission = "View",
-        noPermissionTitle = "Keine Berechtigung zum Anzeigen",
-        networkTitle = "Dateien konnten nicht geladen werden",
-        networkHint = "Ziehe die Liste nach unten, um es erneut zu versuchen.",
-    ),
-    DOWNLOAD(
-        permission = "Download",
-        noPermissionTitle = "Keine Berechtigung zum Herunterladen",
-        networkTitle = "Download fehlgeschlagen",
-        networkHint = "Versuche es erneut, sobald die Verbindung wieder steht.",
-    ),
-    EDIT(
-        permission = "Edit",
-        noPermissionTitle = "Keine Berechtigung zum Bearbeiten",
-        networkTitle = "Änderungen nicht gespeichert",
-        networkHint = "Tippe erneut auf „Save“. Deine Eingaben bleiben erhalten.",
-    ),
-    DELETE(
-        permission = "Delete",
-        noPermissionTitle = "Löschen nicht erlaubt",
-        networkTitle = "Löschen fehlgeschlagen",
-        networkHint = "Ob die Datei gelöscht wurde, ist unklar. Lade die Liste neu, bevor du es erneut versuchst.",
-    ),
-    UPLOAD(
-        permission = "Upload",
-        noPermissionTitle = "Keine Upload-Berechtigung",
-        networkTitle = "Upload abgebrochen",
-        networkHint = "Bereits hochgeladene Teile werden verworfen. Versuche es erneut.",
-    ),
+    LIST("View", R.string.act_list_no_perm, R.string.act_list_net, R.string.act_list_hint),
+    DOWNLOAD("Download", R.string.act_download_no_perm, R.string.act_download_net, R.string.act_download_hint),
+    EDIT("Edit", R.string.act_edit_no_perm, R.string.act_edit_net, R.string.act_edit_hint),
+    DELETE("Delete", R.string.act_delete_no_perm, R.string.act_delete_net, R.string.act_delete_hint),
+    UPLOAD("Upload", R.string.act_upload_no_perm, R.string.act_upload_net, R.string.act_upload_hint),
 }
 
 object ErrorMapping {
 
-    private const val CONNECTION_HINT =
-        "Prüfe deine Internet- bzw. VPN-Verbindung."
-
     /**
-     * Errors while logging in. Here a 401 on `/info/version` means the key itself is invalid
+     * Errors while logging in. A 401 on `/info/version` means the key itself is invalid
      * (that endpoint needs no permission), a 401 on `/files/list` means the key lacks „View“.
      */
     fun forLogin(e: Throwable): UiError = when (e) {
-        is ApiException.Network -> UiError(
-            title = "Server nicht erreichbar",
-            detail = "Unter dieser URL antwortet kein Gokapi-Server. Prüfe, ob die Adresse mit https:// " +
-                "beginnt, richtig geschrieben ist und der Server von diesem Gerät aus erreichbar ist " +
-                "(z. B. nur über VPN).",
-            raw = e.raw,
-        )
-
+        is ApiException.Network -> UiError(R.string.err_unreachable_title, R.string.err_unreachable_detail, e.raw)
         is ApiException.InvalidResponse -> notGokapi(e)
-
         is ApiException.Http -> when {
             e.status == 429 -> rateLimited(e)
-            e.status == 401 && e.path.endsWith("/files/list") -> UiError(
-                title = "API-Token ohne Leserecht",
-                detail = "Der Token ist gültig, darf aber keine Dateien anzeigen. Gib dem Key in Gokapi " +
-                    "unter „API“ das Recht „View“ – ohne dieses Recht kann die App keine Dateiliste laden.",
-                raw = e.raw,
-            )
-            e.status == 401 -> UiError(
-                title = "API-Token ungültig",
-                detail = "Der Server hat die Anfrage abgelehnt. Der Token ist falsch, wurde gelöscht oder " +
-                    "gehört zu einem anderen Server. Lege in Gokapi unter „API“ einen neuen Key an und " +
-                    "füge ihn hier ein.",
-                raw = e.raw,
-            )
+            e.status == 401 && e.path.endsWith("/files/list") ->
+                UiError(R.string.err_no_view_title, R.string.err_no_view_detail, e.raw)
+            e.status == 401 -> UiError(R.string.err_invalid_token_title, R.string.err_invalid_token_detail, e.raw)
             e.status == 404 -> notGokapi(e)
             else -> generic(e)
         }
-
         else -> unexpected(e)
     }
 
     /** Errors after a successful login. A 401 is reported as missing permission. */
     fun forAction(action: Action, e: Throwable): UiError = when (e) {
         is ApiException.Network -> UiError(
-            title = action.networkTitle,
-            detail = (if (e.isTimeout) "Der Server hat nicht rechtzeitig geantwortet. " else "Der Server ist nicht erreichbar. ") +
-                "$CONNECTION_HINT ${action.networkHint}",
+            title = UiText.res(action.networkTitle),
+            detail = UiText.join(
+                UiText.res(if (e.isTimeout) R.string.err_net_timeout else R.string.err_net_unreachable),
+                UiText.res(R.string.err_net_check_connection),
+                UiText.res(action.networkHint),
+            ),
             raw = e.raw,
         )
-
         is ApiException.InvalidResponse -> notGokapi(e)
-
         is ApiException.Http -> when {
             e.status == 401 -> missingPermission(action, e)
-            e.status == 404 -> UiError(
-                title = "Datei existiert nicht mehr",
-                detail = "Der Server kennt diese Datei-ID nicht. Sie wurde vermutlich bereits gelöscht – " +
-                    "von dir auf einem anderen Gerät oder automatisch, weil das Download-Limit oder das " +
-                    "Ablaufdatum erreicht war. Gehe zurück und aktualisiere die Liste.",
-                raw = e.raw,
-            )
+            e.status == 404 -> UiError(R.string.err_file_gone_title, R.string.err_file_gone_detail, e.raw)
             e.status == 429 -> rateLimited(e)
-            e.errorCode == GokapiErrorCode.FILE_TOO_LARGE -> UiError(
-                title = "Datei zu groß",
-                detail = "Der Server hat die Datei wegen ihrer Größe abgelehnt. Wähle eine kleinere Datei " +
-                    "oder erhöhe das Limit (MaxFileSizeMB) in der Gokapi-Konfiguration.",
-                raw = e.raw,
-            )
+            e.errorCode == GokapiErrorCode.FILE_TOO_LARGE ->
+                UiError(R.string.err_too_large_server_title, R.string.err_too_large_server_detail, e.raw)
             else -> generic(e)
         }
-
         else -> unexpected(e)
     }
 
@@ -137,46 +80,28 @@ object ErrorMapping {
      */
     fun missingPermission(action: Action, e: ApiException.Http): UiError {
         val detail = when (e.errorCode) {
-            GokapiErrorCode.NO_PERMISSION ->
-                "Der Server hat die Anfrage abgelehnt, weil die Datei einem anderen Nutzer gehört und " +
-                    "dein Gokapi-Benutzer keine Rechte für fremde Dateien hat. Ein Admin kann dir diese " +
-                    "Rechte in Gokapi unter „Users“ geben."
-
-            GokapiErrorCode.ADMIN_ONLY ->
-                "Diese Aktion ist nur für Admins erlaubt. Melde dich mit dem API-Key eines Admin-Benutzers an."
-
-            else ->
-                "Der Server hat die Anfrage abgelehnt. Wahrscheinlich fehlt deinem API-Token das Recht " +
-                    "„${action.permission}“. Gib dem Key in Gokapi unter „API“ dieses Recht. " +
-                    "Falls der Key inzwischen gelöscht wurde, melde dich neu an."
+            GokapiErrorCode.NO_PERMISSION -> UiText.res(R.string.err_foreign_file_detail)
+            GokapiErrorCode.ADMIN_ONLY -> UiText.res(R.string.err_admin_only_detail)
+            else -> UiText.res(R.string.err_permission_detail, action.permission)
         }
-        return UiError(title = action.noPermissionTitle, detail = detail, raw = e.raw)
+        return UiError(UiText.res(action.noPermissionTitle), detail, e.raw)
     }
 
-    private fun rateLimited(e: ApiException) = UiError(
-        title = "Zu viele Anfragen",
-        detail = "Der Server blockiert vorübergehend weitere Anfragen von diesem Gerät, meist nach " +
-            "mehreren falschen API-Tokens. Warte ein paar Minuten und versuche es dann erneut.",
-        raw = e.raw,
-    )
+    private fun rateLimited(e: ApiException) =
+        UiError(R.string.err_rate_limited_title, R.string.err_rate_limited_detail, e.raw)
 
-    private fun notGokapi(e: ApiException) = UiError(
-        title = "Kein Gokapi-Server",
-        detail = "Unter dieser URL antwortet zwar ein Server, aber nicht die Gokapi-API. Prüfe die " +
-            "Adresse – gemeint ist die Basis-URL deiner Gokapi-Instanz, z. B. https://share.example.com. " +
-            "Gokapi 1.x wird nicht unterstützt.",
-        raw = e.raw,
-    )
+    private fun notGokapi(e: ApiException) =
+        UiError(R.string.err_not_gokapi_title, R.string.err_not_gokapi_detail, e.raw)
 
     private fun generic(e: ApiException.Http) = UiError(
-        title = "Server-Fehler (${e.status})",
-        detail = "Der Server hat die Anfrage nicht ausgeführt: „${e.serverMessage}“.",
-        raw = e.raw,
+        UiText.res(R.string.err_server_title, e.status),
+        UiText.res(R.string.err_server_detail, e.serverMessage),
+        e.raw,
     )
 
     private fun unexpected(e: Throwable) = UiError(
-        title = "Unerwarteter Fehler",
-        detail = "Etwas ist schiefgelaufen. Kopiere die Fehlermeldung, wenn du das Problem melden möchtest.",
-        raw = "${e::class.java.simpleName}: ${e.message}",
+        R.string.err_unexpected_title,
+        R.string.err_unexpected_detail,
+        "${e::class.java.simpleName}: ${e.message}",
     )
 }

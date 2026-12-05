@@ -36,7 +36,7 @@ class AppContainer(context: Context) {
     val repository: StateFlow<FilesRepository?> = _repository.asStateFlow()
 
     fun requireRepository(): FilesRepository =
-        checkNotNull(_repository.value) { "Nicht angemeldet" }
+        checkNotNull(_repository.value) { "Not logged in" }
 
     /** A file shared into the app („Teilen → Gokapi“) waiting to be uploaded. */
     val pendingShare = MutableStateFlow<Uri?>(null)

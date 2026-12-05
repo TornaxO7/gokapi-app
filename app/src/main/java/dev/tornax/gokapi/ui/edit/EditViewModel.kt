@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.tornax.gokapi.AppContainer
+import dev.tornax.gokapi.R
+import dev.tornax.gokapi.text.UiText
 import dev.tornax.gokapi.data.api.Action
 import dev.tornax.gokapi.data.api.ErrorMapping
 import dev.tornax.gokapi.data.api.GokapiApi
@@ -79,11 +81,7 @@ class EditViewModel(private val container: AppContainer, fileId: String) : ViewM
             if (n == null || n < 1) {
                 fail(
                     EditField.DOWNLOADS,
-                    UiError(
-                        "Ungültiges Download-Limit",
-                        "Gib eine Zahl ab 1 ein oder schalte „Limit downloads“ aus, damit die Datei unbegrenzt oft geladen werden kann.",
-                        "validation: allowedDownloads = \"$downloads\"",
-                    ),
+                    UiError(R.string.val_downloads_title, R.string.val_downloads_detail, "validation: allowedDownloads = \"$downloads\""),
                 )
                 return null
             }
@@ -94,13 +92,11 @@ class EditViewModel(private val container: AppContainer, fileId: String) : ViewM
 
         val expiryTs = if (expiry) {
             if (expiryEpoch <= nowEpoch) {
-                val shown = Format.dateTime(expiryEpoch)
                 fail(
                     EditField.EXPIRY,
                     UiError(
-                        "Ablaufdatum liegt in der Vergangenheit",
-                        "Das gewählte Datum ($shown) ist bereits vorbei. Die Datei würde sofort gelöscht. Wähle ein " +
-                            "Datum in der Zukunft oder schalte „Expiry“ aus, damit die Datei unbegrenzt gespeichert bleibt.",
+                        UiText.res(R.string.val_expiry_past_title),
+                        UiText.res(R.string.val_expiry_past_detail, Format.dateTime(expiryEpoch)),
                         "validation: expiry ${isoLocal(expiryEpoch)} < now",
                     ),
                 )
@@ -117,23 +113,14 @@ class EditViewModel(private val container: AppContainer, fileId: String) : ViewM
             password.isEmpty() -> {
                 fail(
                     EditField.PASSWORD,
-                    UiError(
-                        "Passwort fehlt",
-                        "Gib ein Passwort ein oder schalte „Password“ aus.",
-                        "validation: password empty",
-                    ),
+                    UiError(R.string.val_password_missing_title, R.string.val_password_missing_detail, "validation: password empty"),
                 )
                 return null
             }
             !GokapiApi.isAsciiPrintable(password) -> {
                 fail(
                     EditField.PASSWORD,
-                    UiError(
-                        "Passwort enthält Sonderzeichen",
-                        "Gokapi erwartet das Passwort als HTTP-Header – Umlaute, Emojis und andere Nicht-ASCII-Zeichen " +
-                            "sind dort nicht erlaubt. Verwende nur Buchstaben A–Z, Ziffern und gängige Sonderzeichen.",
-                        "validation: password contains non-ASCII characters",
-                    ),
+                    UiError(R.string.val_password_ascii_title, R.string.val_password_ascii_detail, "validation: password contains non-ASCII characters"),
                 )
                 return null
             }

@@ -1,5 +1,7 @@
 package dev.tornax.gokapi.ui.upload
 
+import androidx.compose.ui.res.stringResource
+import dev.tornax.gokapi.R
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -72,9 +74,9 @@ fun UploadScreen(onClose: () -> Unit, onUploaded: () -> Unit) {
             .imePadding(),
     ) {
         GkTopBar(
-            title = "Upload",
+            title = stringResource(R.string.upload_title),
             navIcon = GkIcons.Close,
-            navLabel = "Abbrechen",
+            navLabel = stringResource(R.string.nav_cancel),
             onNav = {
                 vm.cancel()
                 onClose()
@@ -95,15 +97,15 @@ fun UploadScreen(onClose: () -> Unit, onUploaded: () -> Unit) {
                 onChange = { picker.launch(arrayOf("*/*")) },
             )
             ToggleSection(
-                title = "Limit downloads",
-                subtitle = "Datei nach X Downloads löschen",
+                title = stringResource(R.string.limit_title),
+                subtitle = stringResource(R.string.limit_subtitle),
                 checked = vm.limitDownloads,
                 onCheckedChange = { vm.limitDownloads = it },
             ) {
                 GkTextField(
                     value = vm.downloads,
                     onValueChange = { v -> vm.downloads = v.filter(Char::isDigit).take(9) },
-                    label = "Erlaubte Downloads",
+                    label = stringResource(R.string.field_allowed_downloads),
                     small = true,
                     height = 48.dp,
                     keyboardType = KeyboardType.Number,
@@ -111,15 +113,15 @@ fun UploadScreen(onClose: () -> Unit, onUploaded: () -> Unit) {
                 )
             }
             ToggleSection(
-                title = "Expiry",
-                subtitle = "Datei nach Ablauf löschen",
+                title = stringResource(R.string.expiry_title),
+                subtitle = stringResource(R.string.upload_expiry_subtitle),
                 checked = vm.expiry,
                 onCheckedChange = { vm.expiry = it },
             ) {
                 GkTextField(
                     value = vm.expiryDays,
                     onValueChange = { v -> vm.expiryDays = v.filter(Char::isDigit).take(6) },
-                    label = "Ablauf nach (Tagen)",
+                    label = stringResource(R.string.field_expiry_days),
                     small = true,
                     height = 48.dp,
                     keyboardType = KeyboardType.Number,
@@ -127,16 +129,16 @@ fun UploadScreen(onClose: () -> Unit, onUploaded: () -> Unit) {
                 )
             }
             ToggleSection(
-                title = "Password",
-                subtitle = "Optional, für den Download",
+                title = stringResource(R.string.password_title),
+                subtitle = stringResource(R.string.password_subtitle),
                 checked = vm.usePassword,
                 onCheckedChange = { vm.usePassword = it },
             ) {
                 GkTextField(
                     value = vm.password,
                     onValueChange = { vm.password = it },
-                    label = "Passwort",
-                    placeholder = "Passwort eingeben",
+                    label = stringResource(R.string.field_password),
+                    placeholder = stringResource(R.string.password_placeholder),
                     small = true,
                     height = 48.dp,
                     isPassword = true,
@@ -161,7 +163,7 @@ fun UploadScreen(onClose: () -> Unit, onUploaded: () -> Unit) {
                 )
             }
             PillButton(
-                text = vm.progress?.let { "Hochladen… ${(it * 100).toInt()} %" } ?: "Hochladen",
+                text = vm.progress?.let { stringResource(R.string.upload_progress, (it * 100).toInt()) } ?: stringResource(R.string.upload_button),
                 icon = GkIcons.Upload,
                 loading = uploading,
                 enabled = vm.selected != null,
@@ -195,7 +197,7 @@ private fun FileCard(name: String?, size: Long?, enabled: Boolean, onChange: () 
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                name ?: "Keine Datei gewählt",
+                name ?: stringResource(R.string.upload_no_file),
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
                 color = if (name == null) c.muted else c.ink,
@@ -203,7 +205,7 @@ private fun FileCard(name: String?, size: Long?, enabled: Boolean, onChange: () 
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                size?.let { Format.bytes(it) } ?: "Tippe, um eine Datei auszuwählen",
+                size?.let { Format.bytes(it) } ?: stringResource(R.string.upload_tap_to_choose),
                 fontSize = 13.sp,
                 color = c.muted,
             )
@@ -217,7 +219,7 @@ private fun FileCard(name: String?, size: Long?, enabled: Boolean, onChange: () 
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                if (name == null) "Wählen" else "Ändern",
+                stringResource(if (name == null) R.string.upload_choose else R.string.upload_change),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = if (enabled) c.accentText else c.muted,

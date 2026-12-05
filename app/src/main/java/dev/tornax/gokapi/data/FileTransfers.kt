@@ -24,7 +24,7 @@ class FileTransfers(private val context: Context, private val api: GokapiApi) {
             put(MediaStore.Downloads.IS_PENDING, 1)
         }
         val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-            ?: error("Konnte keinen Eintrag in „Downloads“ anlegen")
+            ?: error("Could not create an entry in Downloads")
         try {
             api.download(file.id) { channel, _ ->
                 withContext(Dispatchers.IO) {

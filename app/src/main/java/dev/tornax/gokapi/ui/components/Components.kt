@@ -63,7 +63,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import dev.tornax.gokapi.R
 import dev.tornax.gokapi.data.api.UiError
+import dev.tornax.gokapi.text.asString
 import dev.tornax.gokapi.ui.theme.GkIcons
 import dev.tornax.gokapi.ui.theme.Gk
 import dev.tornax.gokapi.ui.theme.Inter
@@ -236,6 +239,9 @@ fun ErrorCard(error: UiError, onClear: () -> Unit, modifier: Modifier = Modifier
     val c = Gk.colors
     val clipboard = LocalClipboardManager.current
     var copied by remember(error) { mutableStateOf(false) }
+    val title = error.title.asString()
+    val detail = error.detail.asString()
+    val errorState = stringResource(R.string.error_state)
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = modifier
@@ -244,14 +250,14 @@ fun ErrorCard(error: UiError, onClear: () -> Unit, modifier: Modifier = Modifier
             .background(c.dangerBg)
             .border(1.dp, c.dangerLine, shape)
             .padding(16.dp)
-            .semantics { role = Role.Image; stateDescription = "Fehler" },
+            .semantics { role = Role.Image; stateDescription = errorState },
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(GkIcons.Alert, contentDescription = null, tint = c.danger, modifier = Modifier.size(22.dp))
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(error.title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.danger)
-                Text(error.detail, fontSize = 14.sp, lineHeight = 20.sp, color = c.ink)
+                Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.danger)
+                Text(detail, fontSize = 14.sp, lineHeight = 20.sp, color = c.ink)
                 Text(error.raw, fontSize = 12.sp, fontFamily = FontFamily.Monospace, color = c.muted)
             }
         }
@@ -269,7 +275,7 @@ fun ErrorCard(error: UiError, onClear: () -> Unit, modifier: Modifier = Modifier
                     .padding(horizontal = 16.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("Clear error", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = c.danger)
+                Text(stringResource(R.string.error_clear), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = c.danger)
             }
             Row(
                 modifier = Modifier
@@ -277,7 +283,7 @@ fun ErrorCard(error: UiError, onClear: () -> Unit, modifier: Modifier = Modifier
                     .clip(RoundedCornerShape(22.dp))
                     .background(c.dangerButton)
                     .clickable(role = Role.Button) {
-                        clipboard.setText(AnnotatedString(error.asClipboardText()))
+                        clipboard.setText(AnnotatedString("$title\n$detail\n${error.raw}"))
                         copied = true
                     }
                     .padding(horizontal = 16.dp),
@@ -286,7 +292,7 @@ fun ErrorCard(error: UiError, onClear: () -> Unit, modifier: Modifier = Modifier
             ) {
                 Icon(GkIcons.Copy, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                 Text(
-                    if (copied) "Copied" else "Copy to clipboard",
+                    stringResource(if (copied) R.string.error_copied else R.string.error_copy),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color.White,
@@ -301,6 +307,8 @@ fun ErrorCard(error: UiError, onClear: () -> Unit, modifier: Modifier = Modifier
 fun GkSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String) {
     val c = Gk.colors
     val offset by animateDpAsState(if (checked) 20.dp else 0.dp, label = "thumb")
+    val onText = stringResource(R.string.switch_on)
+    val offText = stringResource(R.string.switch_off)
     Box(
         modifier = Modifier
             .width(52.dp)
@@ -310,7 +318,7 @@ fun GkSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, label: String
             .clickable(role = Role.Switch, onClickLabel = label) { onCheckedChange(!checked) }
             .semantics {
                 contentDescription = label
-                stateDescription = if (checked) "An" else "Aus"
+                stateDescription = if (checked) onText else offText
             }
             .padding(4.dp),
     ) {

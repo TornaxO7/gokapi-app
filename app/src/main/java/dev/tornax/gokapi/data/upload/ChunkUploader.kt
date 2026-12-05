@@ -63,7 +63,7 @@ class ChunkUploader(private val api: GokapiApi) {
                 }
             }
         }
-        check(offset == total) { "Datei hat sich während des Uploads geändert ($offset von $total Bytes gelesen)" }
+        check(offset == total) { "File changed during upload ($offset of $total bytes read)" }
 
         return api.completeUpload(
             uuid = uuid,

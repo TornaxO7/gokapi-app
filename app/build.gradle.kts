@@ -39,6 +39,11 @@ android {
         jvmTarget = "17"
     }
 
+    androidResources {
+        // Lists en + de in the system "App language" settings (Android 13+)
+        generateLocaleConfig = true
+    }
+
     buildFeatures {
         compose = true
     }

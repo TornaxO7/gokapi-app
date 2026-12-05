@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.tornax.gokapi.AppContainer
+import dev.tornax.gokapi.R
 import dev.tornax.gokapi.data.api.ApiException
 import dev.tornax.gokapi.data.api.ErrorMapping
 import dev.tornax.gokapi.data.api.UiError
@@ -40,16 +41,16 @@ class LoginViewModel(private val container: AppContainer) : ViewModel() {
         val key = token.trim()
         when {
             url.isEmpty() -> {
-                fail(LoginField.SERVER, UiError("Server-URL fehlt", "Gib die Adresse deiner Gokapi-Instanz ein, z. B. https://share.example.com.", "validation: server url empty"))
+                fail(LoginField.SERVER, UiError(R.string.val_server_missing_title, R.string.val_server_missing_detail, "validation: server url empty"))
                 return
             }
             key.isEmpty() -> {
-                fail(LoginField.TOKEN, UiError("API-Token fehlt", "Lege in Gokapi unter „API“ einen Key an und füge ihn hier ein.", "validation: api token empty"))
+                fail(LoginField.TOKEN, UiError(R.string.val_token_missing_title, R.string.val_token_missing_detail, "validation: api token empty"))
                 return
             }
         }
         val api = runCatching { container.createApi(url, key) }.getOrElse {
-            fail(LoginField.SERVER, UiError("Ungültige Server-URL", "Die Adresse konnte nicht gelesen werden. Beispiel: https://share.example.com", "validation: $url"))
+            fail(LoginField.SERVER, UiError(R.string.val_url_invalid_title, R.string.val_url_invalid_detail, "validation: $url"))
             return
         }
         loading = true

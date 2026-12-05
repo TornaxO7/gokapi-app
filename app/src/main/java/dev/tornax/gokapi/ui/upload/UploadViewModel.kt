@@ -8,6 +8,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.tornax.gokapi.AppContainer
+import dev.tornax.gokapi.R
+import dev.tornax.gokapi.text.UiText
 import dev.tornax.gokapi.data.api.Action
 import dev.tornax.gokapi.data.api.ApiException
 import dev.tornax.gokapi.data.api.ErrorMapping
@@ -76,7 +78,7 @@ class UploadViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             selected = withContext(Dispatchers.IO) { describe(uri) }
             if (selected == null) {
-                fail(UploadField.FILE, UiError("Datei nicht lesbar", "Die gewählte Datei konnte nicht geöffnet werden. Wähle sie erneut aus.", "ContentResolver.query($uri) → null"))
+                fail(UploadField.FILE, UiError(R.string.val_file_unreadable_title, R.string.val_file_unreadable_detail, "ContentResolver.query($uri) → null"))
             }
         }
     }
@@ -88,7 +90,7 @@ class UploadViewModel(private val container: AppContainer) : ViewModel() {
     fun upload(onDone: (GokapiFile) -> Unit) {
         val repo = container.repository.value ?: return
         val file = selected ?: run {
-            fail(UploadField.FILE, UiError("Keine Datei gewählt", "Tippe auf „Ändern“, um eine Datei auszuwählen.", "validation: no file"))
+            fail(UploadField.FILE, UiError(R.string.val_no_file_title, R.string.val_no_file_detail, "validation: no file"))
             return
         }
         val options = validate() ?: return
@@ -105,10 +107,8 @@ class UploadViewModel(private val container: AppContainer) : ViewModel() {
                     fail(
                         UploadField.FILE,
                         UiError(
-                            "Datei zu groß",
-                            "${file.name} ist ${Format.bytes(file.size)} groß, der Server erlaubt aber höchstens " +
-                                "${config.maxFilesizeMb} MB pro Datei. Wähle eine kleinere Datei oder erhöhe das " +
-                                "Limit (MaxFileSizeMB) in der Gokapi-Konfiguration.",
+                            UiText.res(R.string.val_too_large_title),
+                            UiText.res(R.string.val_too_large_detail, file.name, Format.bytes(file.size), config.maxFilesizeMb),
                             "GET /api/info/config → MaxFilesize: ${config.maxFilesizeMb}",
                         ),
                     )
@@ -116,7 +116,7 @@ class UploadViewModel(private val container: AppContainer) : ViewModel() {
                 }
                 val resolver = container.appContext.contentResolver
                 val source = UploadSource(file.name, file.size, file.mimeType) {
-                    resolver.openInputStream(file.uri) ?: error("Datei konnte nicht geöffnet werden")
+                    resolver.openInputStream(file.uri) ?: error("Could not open file")
                 }
                 val uploaded = ChunkUploader(repo.api).upload(
                     source = source,
@@ -133,7 +133,12 @@ class UploadViewModel(private val container: AppContainer) : ViewModel() {
             } catch (e: Exception) {
                 val mapped = ErrorMapping.forAction(Action.UPLOAD, e)
                 error = if (e is ApiException.Network && lastProgress > 0f) {
-                    mapped.copy(detail = "Die Verbindung ist bei ${(lastProgress * 100).toInt()} % abgerissen. " + mapped.detail)
+                    mapped.copy(
+                        detail = UiText.join(
+                            UiText.res(R.string.err_upload_aborted_at, (lastProgress * 100).toInt()),
+                            mapped.detail,
+                        ),
+                    )
                 } else {
                     mapped
                 }
@@ -147,7 +152,7 @@ class UploadViewModel(private val container: AppContainer) : ViewModel() {
     private fun validate(): UploadOptions? {
         val dl = if (limitDownloads) {
             downloads.trim().toIntOrNull()?.takeIf { it >= 1 } ?: run {
-                fail(UploadField.DOWNLOADS, UiError("Ungültiges Download-Limit", "Gib eine Zahl ab 1 ein oder schalte „Limit downloads“ aus.", "validation: allowedDownloads = \"$downloads\""))
+                fail(UploadField.DOWNLOADS, UiError(R.string.val_downloads_title, R.string.val_downloads_detail, "validation: allowedDownloads = \"$downloads\""))
                 return null
             }
         } else {
@@ -155,7 +160,7 @@ class UploadViewModel(private val container: AppContainer) : ViewModel() {
         }
         val days = if (expiry) {
             expiryDays.trim().toIntOrNull()?.takeIf { it >= 1 } ?: run {
-                fail(UploadField.EXPIRY, UiError("Ungültige Ablaufzeit", "Gib die Anzahl Tage ab 1 ein oder schalte „Expiry“ aus, damit die Datei unbegrenzt gespeichert bleibt.", "validation: expiryDays = \"$expiryDays\""))
+                fail(UploadField.EXPIRY, UiError(R.string.val_expiry_days_title, R.string.val_expiry_days_detail, "validation: expiryDays = \"$expiryDays\""))
                 return null
             }
         } else {
@@ -164,11 +169,11 @@ class UploadViewModel(private val container: AppContainer) : ViewModel() {
         val pw = if (usePassword) {
             when {
                 password.isEmpty() -> {
-                    fail(UploadField.PASSWORD, UiError("Passwort fehlt", "Gib ein Passwort ein oder schalte „Password“ aus.", "validation: password empty"))
+                    fail(UploadField.PASSWORD, UiError(R.string.val_password_missing_title, R.string.val_password_missing_detail, "validation: password empty"))
                     return null
                 }
                 !GokapiApi.isAsciiPrintable(password) -> {
-                    fail(UploadField.PASSWORD, UiError("Passwort enthält Sonderzeichen", "Gokapi erwartet das Passwort als HTTP-Header – Umlaute, Emojis und andere Nicht-ASCII-Zeichen sind dort nicht erlaubt.", "validation: password contains non-ASCII characters"))
+                    fail(UploadField.PASSWORD, UiError(R.string.val_password_ascii_title, R.string.val_password_ascii_detail, "validation: password contains non-ASCII characters"))
                     return null
                 }
                 else -> password

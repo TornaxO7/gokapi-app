@@ -1,5 +1,7 @@
 package dev.tornax.gokapi.ui.files
 
+import androidx.compose.ui.res.stringResource
+import dev.tornax.gokapi.R
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -62,6 +64,7 @@ fun FilesScreen(
 ) {
     val vm = containerViewModel { FilesViewModel(it) }
     val c = Gk.colors
+    val uploadDescription = stringResource(R.string.files_upload_description)
     val files by vm.files.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()
 
@@ -78,7 +81,7 @@ fun FilesScreen(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Dateien", fontSize = 24.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.48).sp, color = c.ink)
+                    Text(stringResource(R.string.files_title), fontSize = 24.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.48).sp, color = c.ink)
                     Text(
                         vm.serverUrl,
                         fontSize = 13.sp,
@@ -114,7 +117,7 @@ fun FilesScreen(
 
                         list.isNullOrEmpty() && vm.error == null -> item(key = "empty") {
                             Text(
-                                if (query.isBlank()) "Noch keine Dateien hochgeladen" else "Keine Datei gefunden",
+                                stringResource(if (query.isBlank()) R.string.files_empty else R.string.files_no_match),
                                 modifier = Modifier.fillMaxWidth().padding(top = 32.dp),
                                 textAlign = TextAlign.Center,
                                 fontSize = 15.sp,
@@ -148,7 +151,7 @@ fun FilesScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(GkIcons.Logout, contentDescription = null, tint = c.accentText, modifier = Modifier.size(20.dp))
-            Text("Logout", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.accentText)
+            Text(stringResource(R.string.files_logout), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.accentText)
         }
 
         // Upload FAB
@@ -161,7 +164,7 @@ fun FilesScreen(
                 .clip(RoundedCornerShape(20.dp))
                 .background(c.accent)
                 .clickable(role = Role.Button, onClick = onUpload)
-                .semantics { contentDescription = "Datei hochladen" },
+                .semantics { contentDescription = uploadDescription },
             contentAlignment = Alignment.Center,
         ) {
             Icon(GkIcons.Plus, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
@@ -172,6 +175,7 @@ fun FilesScreen(
 @Composable
 private fun SearchField(query: String, onQueryChange: (String) -> Unit) {
     val c = Gk.colors
+    val searchDescription = stringResource(R.string.files_search_description)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -192,9 +196,9 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit) {
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             modifier = Modifier
                 .weight(1f)
-                .semantics { contentDescription = "Dateien durchsuchen" },
+                .semantics { contentDescription = searchDescription },
             decorationBox = { inner ->
-                if (query.isEmpty()) Text("Dateiname suchen", fontSize = 16.sp, color = c.muted)
+                if (query.isEmpty()) Text(stringResource(R.string.files_search_placeholder), fontSize = 16.sp, color = c.muted)
                 inner()
             },
         )

@@ -1,5 +1,7 @@
 package dev.tornax.gokapi.ui.detail
 
+import androidx.compose.ui.res.stringResource
+import dev.tornax.gokapi.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,6 +42,7 @@ import dev.tornax.gokapi.ui.theme.Gk
 @Composable
 fun QrDialog(fileName: String, url: String, onDismiss: () -> Unit) {
     val c = Gk.colors
+    val qrDescription = stringResource(R.string.qr_description)
     val matrix = remember(url) {
         QRCodeWriter().encode(
             url,
@@ -60,7 +63,7 @@ fun QrDialog(fileName: String, url: String, onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("QR-Code", fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = c.ink)
+                Text(stringResource(R.string.qr_title), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = c.ink)
                 Text(fileName, fontSize = 14.sp, color = c.muted, textAlign = TextAlign.Center)
             }
             Box(
@@ -70,7 +73,7 @@ fun QrDialog(fileName: String, url: String, onDismiss: () -> Unit) {
                     .border(1.dp, c.line, RoundedCornerShape(16.dp))
                     .padding(16.dp),
             ) {
-                QrCode(matrix, Modifier.size(200.dp).semantics { contentDescription = "QR-Code mit Download-URL" })
+                QrCode(matrix, Modifier.size(200.dp).semantics { contentDescription = qrDescription })
             }
             Text(url, fontSize = 13.sp, color = c.muted, textAlign = TextAlign.Center)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
@@ -82,7 +85,7 @@ fun QrDialog(fileName: String, url: String, onDismiss: () -> Unit) {
                         .padding(horizontal = 20.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Schließen", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.ink)
+                    Text(stringResource(R.string.qr_close), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = c.ink)
                 }
             }
         }

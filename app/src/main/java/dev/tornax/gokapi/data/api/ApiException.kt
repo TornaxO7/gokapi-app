@@ -31,7 +31,7 @@ sealed class ApiException(
         path: String,
         val status: Int,
         cause: Throwable? = null,
-    ) : ApiException(method, path, "$method $path → $status, keine gültige Gokapi-Antwort", cause)
+    ) : ApiException(method, path, "$method $path → $status, not a valid Gokapi response", cause)
 
     /** Raw one-line description shown in monospace in the error card. */
     val raw: String get() = message ?: "$method $path"
