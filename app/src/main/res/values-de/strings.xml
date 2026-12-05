@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Deutsch – Texte und Begriffe aus docs/design.html (englische Labels wie „Copy URL“ sind dort so gewollt). -->
+<!-- Deutsch – Texte und Begriffe aus docs/design.html (englische Labels wie „Share URL“ sind dort so gewollt). -->
 <resources>
     <string name="share_label">Mit Gokapi teilen</string>
 
@@ -48,14 +48,13 @@
     <string name="row_id">ID</string>
     <string name="value_unlimited">Unbegrenzt</string>
     <string name="value_yes">Ja</string>
-    <string name="action_copy_url">Copy URL</string>
+    <string name="action_share_url">Share URL</string>
     <string name="action_copy_hot_url">Copy Hot URL</string>
     <string name="action_qr">QR-Code</string>
     <string name="action_share">Teilen</string>
     <string name="action_download">Download</string>
     <string name="action_edit">Edit</string>
     <string name="action_delete">Delete</string>
-    <string name="toast_url_copied">URL in die Zwischenablage kopiert</string>
     <string name="toast_hot_url_copied">Hot URL in die Zwischenablage kopiert</string>
     <string name="toast_saved_downloads">In „Downloads“ gespeichert</string>
     <string name="share_chooser">Senden mit</string>

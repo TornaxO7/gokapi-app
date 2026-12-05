@@ -97,9 +97,13 @@ fun DetailScreen(fileId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SectionHeading(stringResource(R.string.detail_actions))
                     GkCard {
-                        ActionRow(GkIcons.Link, stringResource(R.string.action_copy_url), onClick = {
-                            clipboard.setText(AnnotatedString(f.urlDownload))
-                            toast.show(context.getString(R.string.toast_url_copied))
+                        ActionRow(GkIcons.Link, stringResource(R.string.action_share_url), onClick = {
+                            val send = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_TEXT, f.urlDownload)
+                                putExtra(Intent.EXTRA_TITLE, f.name)
+                            }
+                            context.startActivity(Intent.createChooser(send, context.getString(R.string.share_chooser)))
                         })
                         ActionRow(GkIcons.Zap, stringResource(R.string.action_copy_hot_url), onClick = {
                             if (f.urlHotlink.isBlank()) {
